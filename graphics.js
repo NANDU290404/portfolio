@@ -1,0 +1,17 @@
+const [k,...cards]=document.querySelectorAll('canvas'),g=k.getContext('2d'),tau=Math.PI*2,{cos:C,sin:S}=Math;
+let a=.38,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,points=[],down=null,last=0,visible=true;
+function curve(t){return [S(t)+2*S(2*t),C(t)-2*C(2*t),-S(3*t)]}
+for(let i=0;i<480;i++){
+ let t=i*tau/480,[x,y,z]=curve(t),[u,v,w]=curve(t+.001);u-=x;v-=y;w-=z;let m=Math.hypot(u,v,w);u/=m;v/=m;w/=m;let l=Math.hypot(u,v),b=-v/l,c=u/l;
+ for(let j=0;j<58;j++){let h=tau*j/58+t*2,r=.66+.07*C(3*t),q=r*C(h),s=r*S(h);points.push([x+b*q-w*c*s,y+c*q+w*b*s,z+l*s])}}
+function draw(){g.clearRect(0,0,1120,1020);let ca=C(a),sa=S(a),f=.24*S(a*1.6),cf=C(f),sf=S(f);let grad=g.createLinearGradient(240,120,790,900);grad.addColorStop(0,'#99ffce');grad.addColorStop(.46,'#47f4df');grad.addColorStop(1,'#878aff');g.fillStyle=grad;
+for(const [x,y,z] of points){let xx=x*ca+z*sa,zz=z*ca-x*sa,yy=y*cf-zz*sf,d=zz*cf+y*sf,sz=2.45+d*.44;g.globalAlpha=Math.min(.98,.47+d*.135);g.fillRect(560+(xx*.94-yy*.342)*132,510+(xx*.342+yy*.94)*132,sz,sz)}}
+function tick(t){if(play&&visible&&down===null&&t-last>34){a+=.006;draw();last=t}requestAnimationFrame(tick)}
+new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(k);draw();requestAnimationFrame(tick);
+let btn=document.querySelector('#toggle');function label(){btn.textContent=play?'Ⅱ':'▶';btn.setAttribute('aria-label',play?'Pause rotation':'Play rotation')}label();btn.onclick=()=>{play=!play;label()};k.onpointerdown=e=>{down=e.clientX;k.setPointerCapture(e.pointerId)};k.onpointermove=e=>{if(down!==null){a+=(e.clientX-down)*.012;down=e.clientX;draw()}};k.onlostpointercapture=()=>down=null;
+cards.forEach((el,i)=>{let p=el.getContext('2d');function rect(x,y,w,h,r,color){p.fillStyle=color;p.beginPath();p.roundRect(x,y,w,h,r);p.fill()}function disc(x,y,r,col){rect(x-r,y-r,2*r,2*r,r,col)}
+rect(0,0,720,418,0,['#1b343a','#282344','#423127'][i]);p.translate(360,209);
+if(!i){p.rotate(-.24);rect(-480,-177,960,354,2,'#162127');for(let y of [-165,-55,55,165])for(let x=-510;x<500;x+=100)rect(x,y,Math.abs(y)>100?100:52,3,1,'#67787b');
+for(let [x,y,col] of [[-193,-110,'#839ba3'],[116,-110,'#c5d9dc'],[-32,0,'#5fa59e'],[242,110,'#bcbcb6'],[-220,110,'#538386']]){rect(x-57,y-26,114,52,14,col);rect(x-36,y-22,69,44,9,'#13212a');rect(x-24,y-20,40,40,5,col);rect(x+48,y-20,6,11,2,'#fff');rect(x+48,y+9,6,11,2,'#fff');p.strokeStyle='#6cfdc5';p.lineWidth=2;p.strokeRect(x-68,y-36,136,72);rect(x-68,y-54,44,18,1,'#6cfdc5');p.fillStyle='#15382c';p.font='bold 15px monospace';p.fillText('car',x-61,y-40)}}
+if(i===1){for(let j of [-1,1,0]){p.save();p.translate(135*j,Math.abs(j)*32);p.rotate(j*.25);rect(-110,-149,220,300,14,j?'#8176ac':'#e9e6ff');disc(-57,-94,26,'#9685e4');for(let y=0;y<7;y++)rect(y<2?-16:-81,-107+y*35,y<2?96:y%2?122:161,10,5,'#56488b');p.restore()}disc(99,86,58,'#8662ef');p.strokeStyle='white';p.lineWidth=10;p.beginPath();p.moveTo(70,85);p.lineTo(91,106);p.lineTo(128,66);p.stroke()}
+if(i===2){disc(0,0,187,'#c38556');disc(0,0,178,'#efc594');disc(0,0,151,'#733b22');for(let j=0;j<90;j++){let t=j*2.4,r=13*Math.sqrt(j);p.save();p.translate(r*C(t),r*S(t));p.rotate(t);rect(-25,-12,50,24,9,['#ffa347','#db5629','#eeb951','#bd4228'][j%4]);rect(-19,-8,36,5,2,'#ffca7066');p.restore()}for(let j=0;j<18;j++){let t=j*2.4,r=27*Math.sqrt(j);p.save();p.translate(r*C(t),r*S(t));p.rotate(t);p.fillStyle=j%2?'#7eb34c':'#3b772d';p.beginPath();p.ellipse(0,0,24,10,0,0,tau);p.fill();p.restore()}}})

@@ -1,0 +1,23 @@
+body{background:radial-gradient(ellipse 52% 640px at 76% 340px,#11263277,transparent),#090e14}
+header{position:relative}
+header:before{content:'';position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#55f4c6,#8abfff);z-index:4;transform-origin:left;transform:scaleX(var(--progress,0))}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+.switch{display:flex;position:absolute;bottom:-3%;left:50%;transform:translateX(-50%);padding:4px;background:#0e1821;border:1px solid var(--line);border-radius:28px}
+.switch button{background:none;border:0;color:#aabad0;padding:5px 15px;font-size:14px;border-radius:24px}
+.switch button[aria-pressed=true]{background:#20433f;color:var(--mint)}
+#toggle{bottom:-2%}
+article{min-width:0;padding:14px 14px 20px;border:1px solid #25313c;border-radius:20px;background:linear-gradient(155deg,#15232e,#0d141c);transition:.3s}
+article:hover,article:focus-within{border-color:#478879;transform:translateY(-5px)}
+article p{min-height:5em}
+.try,dialog button,select,input{background:#101d25;border:1px solid #395051;border-radius:9px;padding:10px 14px}
+.try{color:var(--mint);margin-top:20px;width:100%;font-weight:bold;background:#142f2c}
+dialog{width:min(92vw,590px);max-height:90dvh;background:#101921;color:white;border:1px solid #364852;border-radius:22px;padding:clamp(20px,4vw,36px)}
+dialog::backdrop{background:#02060ccd;backdrop-filter:blur(7px)}
+dialog form{float:right}dialog form button{font:24px Arial;padding:4px 10px}
+dialog h3{margin:16px 0}dialog label,dialog output{display:block;margin-top:18px}dialog input,dialog select{display:block;width:100%;margin-top:6px}
+dialog output{color:var(--mint)}dialog canvas{border-radius:12px;margin-top:18px}
+dialog button:hover,.try:hover{background:#245349}
+dialog output p{margin-top:10px}
+@media(min-width:741px) and (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.switch button{padding:5px 9px}#toggle{right:0}}
+@media(max-width:740px){.hero{padding-bottom:52px}.switch button{padding:6px 11px}article p{min-height:0}#toggle{right:0}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){.intro{animation:enter .7s ease-out}@keyframes enter{from{opacity:0;transform:translateY(16px)}}}
