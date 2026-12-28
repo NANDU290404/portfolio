@@ -1,6 +1,6 @@
 # Madivala Nandeeswar — AI/ML Portfolio
 
-[View the live portfolio](https://madivala-nandeeswar-ml.aquaticmoon128.chatgpt.site/)
+[View the live portfolio](https://nandu290404.github.io/portfolio/)
 
 A static portfolio featuring computer vision, natural language processing and recipe recommendation projects. The interactive examples use simulated traffic, keyword matching and a small offline recipe collection. They run entirely in the browser.
 

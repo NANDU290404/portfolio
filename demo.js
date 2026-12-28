@@ -1,18 +1,3 @@
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const shapes=[points,[],[]];
-for(let i=0;i<points.length;i++){
- let t=i*2.39996,y=1-2*i/points.length,r=Math.sqrt(1-y*y);
- shapes[1].push([3*r*C(t),3*y,3*r*S(t)]);
- let x=(i%192)/191*6-3,z=(Math.floor(i/192)/144-.5)*4;
- shapes[2].push([x,.7*S(x*1.5+z)+.4*C(z*2),z])
-}
-let morph;
-document.querySelectorAll('.switch button').forEach((b,i)=>b.onclick=()=>{
- document.querySelectorAll('.switch button').forEach(el=>el.setAttribute('aria-pressed',el===b));
- cancelAnimationFrame(morph);let start=performance.now(),from=points,to=shapes[i];a=[.38,.1,.65][i];
- function blend(t){let u=reduced?1:Math.min(1,(t-start)/620),f=u*u*(3-2*u);points=u===1?to:from.map((v,j)=>v.map((n,h)=>n+(to[j][h]-n)*f));draw();if(u<1)morph=requestAnimationFrame(blend)}
- morph=requestAnimationFrame(blend)
-});
 addEventListener('scroll',()=>document.body.style.setProperty('--progress',scrollY/(document.documentElement.scrollHeight-innerHeight)),{passive:true});
 const modal=document.querySelector('dialog'),demo=document.querySelector('#demo');
 let frame;modal.onclose=()=>cancelAnimationFrame(frame);
